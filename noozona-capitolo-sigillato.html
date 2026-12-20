@@ -1,4 +1,4 @@
-<!doctype html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>NOOZONA · Capitolo Sigillato · V7.4</title>
+<!doctype html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>NOOZONA · Capitolo Sigillato · V7.5</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#071619;color:#fff4db;font:15px system-ui,sans-serif;--g:#e9bd7a;--t:#9cc8c5}main{min-height:100svh;display:flex;flex-direction:column;position:relative;isolation:isolate;background:radial-gradient(ellipse at 50% 42%,#103336 0%,#091e22 43%,#061316 78%)}canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}header,footer,.row{display:flex;justify-content:space-between;align-items:center}header,footer{margin:0 5vw;padding:21px 0;gap:12px}header{border-bottom:1px solid #aacfc424}footer{border-top:1px solid #aacfc424;font-size:12px;color:var(--t)}.brand{font:23px Georgia,serif;letter-spacing:.16em}.caps{font-size:10px;font-weight:600;letter-spacing:.21em;text-transform:uppercase;color:var(--g)}.seal{display:inline-block;width:17px;height:17px;border-radius:60% 48%;border:1px solid var(--g);box-shadow:0 0 0 3px #0e282a,0 0 0 4px var(--g);margin:0 15px 0 5px;transform:rotate(-30deg);vertical-align:1px}
 button,select{cursor:pointer;color:inherit;background:transparent;font:inherit;border:0;min-height:44px}button:hover,select:hover{color:white;background:#ffffff10}button:focus-visible,select:focus-visible{outline:2px solid var(--g);outline-offset:3px}button:disabled{opacity:.3;cursor:default}#help{border:1px solid #99bdb84a;border-radius:50%;width:44px}section{flex:1;display:grid;place-items:center;align-content:center;min-height:280px;text-align:center;padding:35px 0;position:relative}h1{font:normal clamp(40px,6vw,78px)/1.1 Georgia,serif;margin:20px auto 12px;letter-spacing:-.04em}p{line-height:1.55;color:#b5cdcb;margin:10px auto 26px;max-width:400px}.primary{background:#eec788;color:#122020;padding:0 28px;border-radius:30px;font-weight:600;min-height:52px}.primary:hover{background:#ffdca1;color:#122020}#intro,#rest{width:90vw;text-shadow:0 2px 18px #011314}#intro p{max-width:325px}#read{width:100vw;overflow:hidden;text-align:center;position:relative;user-select:none;-webkit-user-select:none}#line{width:100%;overflow:hidden;display:flex;align-items:center;justify-content:center;white-space:nowrap;min-height:112px;background:linear-gradient(90deg,transparent,#081c20ad 20%,#081c20ad 80%,transparent);padding:0;position:relative}#text{font-family:Georgia,serif;font-size:40px;line-height:1.4}#mark{letter-spacing:.17em;font-size:10px;color:#c6a674;position:absolute;bottom:5px;left:0;right:0}#counter{margin-bottom:20px;color:var(--t);font-variant-numeric:tabular-nums}#control{width:min(90vw,540px);margin:0 auto 24px;text-align:center}.track{height:3px;background:#a2cbc02e;margin:10px 0 20px}#bar{height:100%;background:var(--g)}#control .row{justify-content:center;gap:16px}.circ{border:1px solid #97c3bb61;border-radius:50%;width:50px;height:50px;font-size:22px}#auto{min-width:146px;padding:0 14px}small{display:block;color:var(--t);font-size:13px;margin:12px auto}select{color:var(--g);font-size:14px;padding:0 5px}option{background:#0b2124}dialog{background:#112b2e;border:1px solid #638381;border-radius:18px;color:#fff4db;width:min(92vw,440px);padding:30px}dialog::backdrop{background:#021115e8}h2{font:32px Georgia;margin:8px 0 14px}dialog p{margin:12px auto 18px}#cover{position:fixed;inset:0;background:#061316;color:#e9bd7a;display:grid;place-items:center;z-index:10}[hidden]{display:none!important}@media(max-width:550px){.brand{font-size:17px}.caps{letter-spacing:.12em;font-size:10px}header,footer{padding:12px 0}footer{font-size:11px}#control{margin-bottom:10px}#control .row{gap:10px}section{min-height:288px}#text{font-size:23px}#mark{font-size:9px}#auto{min-width:140px}}@media print{body{display:none}}
@@ -24,13 +24,45 @@ main{display:none}.ready main{display:flex}.ready #basic{display:none}
 
 #sample{display:grid;place-items:center;min-height:110px;font:clamp(18px,5.3vw,30px) Georgia,serif;background:linear-gradient(90deg,transparent,#081c20da,transparent);margin:15px auto;overflow:hidden}
 #backHome{display:block;color:var(--t);margin:7px auto 0}#pace small{margin:0 auto 18px}
-#sample{position:relative;height:clamp(150px,24vh,240px);margin:8px auto}#sample span{position:absolute;white-space:nowrap}#previewEffect{color:var(--g);display:block;margin:0 auto 10px}#pace h2{margin-bottom:12px}#readingRates{margin:0 auto 12px}#control .track{margin:4px 0 14px}main:has(#control:not([hidden])) section{padding:10px 0;min-height:0}@media(max-height:680px){#control{margin-bottom:0}#readingRates{margin-bottom:6px}#counter{margin:0}#read small{margin:3px}#control .track{margin:3px 0 8px}main:has(#control:not([hidden])) footer{display:none}} #unlockForm{display:grid;gap:12px;width:min(86vw,350px);margin:auto}#password{width:100%;border:1px solid #81b9ae66;border-radius:12px;background:#071619df;color:#fff4db;font:18px system-ui;padding:13px 15px;outline-offset:3px}#password:focus{outline:2px solid var(--g)}.password-field{display:flex;align-items:center;border:1px solid #81b9ae66;border-radius:12px;background:#071619df;overflow:hidden}.password-field #password{min-width:0;flex:1;background:transparent;border:0;border-radius:0}.password-field #showPassword{flex:none;padding:0 12px;color:var(--g);font-size:13px;border-left:1px solid #81b9ae44}#unlockStatus{min-height:20px;margin:0;color:#e9bd7a}#lockRest{display:block;margin:auto}#lock{color:var(--t)} #readerTop{width:min(90vw,540px);margin:8px auto 0;text-align:left}.seek-head,.seek-ends{display:flex;align-items:center;justify-content:space-between;color:var(--t);font-size:12px}.seek-head output{font-variant-numeric:tabular-nums;color:var(--g)}#restart{color:var(--g);padding:0 12px;border:1px solid #81b9ae66;border-radius:22px;min-height:40px;font-size:13px}#seek{width:100%;margin:2px 0 0;min-height:34px;accent-color:#eec788;cursor:pointer;touch-action:pan-y}#seek:focus-visible{outline:2px solid var(--g);outline-offset:3px}.seek-ends{font-size:11px}@media(max-height:680px){#readerTop{margin-top:4px}#restart{min-height:32px}#seek{min-height:26px}#rates{padding:5px 12px}#speed{min-height:27px}#line{height:clamp(150px,27vh,225px)}}</style><div id="basic"><header><div class="brand">NOOZONA</div></header><div style="margin:auto;padding:30px"><h1>Capitolo Sigillato</h1><p>Attiva JavaScript per accedere al contenuto cifrato.</p></div></div>
+#sample{position:relative;height:clamp(150px,24vh,240px);margin:8px auto}#sample span{position:absolute;white-space:nowrap}#previewEffect{color:var(--g);display:block;margin:0 auto 10px}#pace h2{margin-bottom:12px}#readingRates{margin:0 auto 12px}#control .track{margin:4px 0 14px}main:has(#control:not([hidden])) section{padding:10px 0;min-height:0}@media(max-height:680px){#control{margin-bottom:0}#readingRates{margin-bottom:6px}#counter{margin:0}#read small{margin:3px}#control .track{margin:3px 0 8px}main:has(#control:not([hidden])) footer{display:none}} #unlockForm{display:grid;gap:12px;width:min(86vw,350px);margin:auto}#password{width:100%;border:1px solid #81b9ae66;border-radius:12px;background:#071619df;color:#fff4db;font:18px system-ui;padding:13px 15px;outline-offset:3px}#password:focus{outline:2px solid var(--g)}.password-field{display:flex;align-items:center;border:1px solid #81b9ae66;border-radius:12px;background:#071619df;overflow:hidden}.password-field #password{min-width:0;flex:1;background:transparent;border:0;border-radius:0}.password-field #showPassword{flex:none;padding:0 12px;color:var(--g);font-size:13px;border-left:1px solid #81b9ae44}#unlockStatus{min-height:20px;margin:0;color:#e9bd7a}#lockRest{display:block;margin:auto}#lock{color:var(--t)} #readerTop{width:min(90vw,540px);margin:8px auto 0;text-align:left}.seek-head,.seek-ends{display:flex;align-items:center;justify-content:space-between;color:var(--t);font-size:12px}.seek-head output{font-variant-numeric:tabular-nums;color:var(--g)}#restart{color:var(--g);padding:0 12px;border:1px solid #81b9ae66;border-radius:22px;min-height:40px;font-size:13px}#seek{width:100%;margin:2px 0 0;min-height:34px;accent-color:#eec788;cursor:pointer;touch-action:pan-y}#seek:focus-visible{outline:2px solid var(--g);outline-offset:3px}.seek-ends{font-size:11px}@media(max-height:680px){#readerTop{margin-top:4px}#restart{min-height:32px}#seek{min-height:26px}#rates{padding:5px 12px}#speed{min-height:27px}#line{height:clamp(150px,27vh,225px)}}/* Five-line reading stage. Only the outer two are defocused. */
+#line{height:clamp(245px,44vh,425px);min-height:0}
+#line .verse{display:block;white-space:nowrap;line-height:1.16;will-change:transform,opacity,filter}
+#line .verse:not(#text){opacity:0}
+#mark{bottom:3px}
+#read{min-height:0}
+@media (max-height:680px) and (orientation:portrait){#line{height:clamp(215px,39vh,275px)}}
+@media (orientation:landscape) and (max-height:650px){
+ html.reading,html.reading body{height:100%;overflow:hidden}
+ .reading main{height:100vh;height:100dvh;min-height:0;overflow:hidden}
+ .reading header{margin:0 3vw;padding:4px 0;flex-shrink:0}
+ .reading header .brand{font-size:16px}
+ .reading header .caps{font-size:9px}
+ .reading #help{min-height:32px;width:32px}
+ .reading #readerTop{width:min(94vw,740px);display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;align-items:center;margin:3px auto 0;flex-shrink:0}
+ .reading .seek-head{gap:9px;white-space:nowrap}
+ .reading #restart{min-height:30px;font-size:12px;padding:0 9px}
+ .reading #seek{min-height:28px;margin:0}
+ .reading .seek-ends{display:none}
+ .reading main section{display:flex;align-items:stretch;justify-content:center;flex:1;min-height:0;padding:0!important;overflow:hidden}
+ .reading #read{height:100%;width:100%;display:flex;align-items:stretch}
+ .reading #line{height:100%;min-height:0}
+ .reading #mark{font-size:8px;bottom:1px}
+ .reading #control{width:min(94vw,740px);margin:0 auto 5px;flex-shrink:0}
+ .reading #readingRates{margin:0 auto 4px}
+ .reading #rates{display:grid;grid-template-columns:auto minmax(0,1fr);width:100%;align-items:center;gap:12px;padding:2px 10px}
+ .reading .speed-label{gap:10px;font-size:11px;white-space:nowrap}
+ .reading .speed-ends{display:none}
+ .reading #speed{min-height:28px;margin:0}
+ .reading #control .reader-nav button{height:37px;min-height:37px;font-size:12px}
+ .reading footer{display:none}
+}
+</style><div id="basic"><header><div class="brand">NOOZONA</div></header><div style="margin:auto;padding:30px"><h1>Capitolo Sigillato</h1><p>Attiva JavaScript per accedere al contenuto cifrato.</p></div></div>
 <main><canvas id="art"></canvas>
-<header><div class="brand"><i class="seal"></i>NOOZONA</div><div class="row" style="gap:14px"><span class="caps">Capitolo Sigillato · V7.4</span><button id="help" aria-label="Come si legge">?</button></div></header>
+<header><div class="brand"><i class="seal"></i>NOOZONA</div><div class="row" style="gap:14px"><span class="caps">Capitolo Sigillato · V7.5</span><button id="help" aria-label="Come si legge">?</button></div></header>
 <div id="readerTop" hidden><div class="seek-head"><button id="restart" type="button">↺ Parti dall’inizio</button><output id="positionValue" for="seek"></output></div><input id="seek" type="range" min="0" max="0" step="1" value="0" aria-label="Posizione nel capitolo"><div class="seek-ends"><span>Inizio</span><span>Fine</span></div></div>
 <section>
 <div id="intro"><div class="caps">La Compagnia</div><h1>Capitolo Sigillato</h1><form id="unlockForm"><label for="password" class="caps">Password</label><div class="password-field"><input id="password" type="password" required autocomplete="off" autocapitalize="off" spellcheck="false"><button id="showPassword" type="button" aria-controls="password" aria-label="Mostra password" aria-pressed="false">Mostra</button></div><button id="enter" class="primary" type="submit">Entra nella Noozona →</button><small id="unlockStatus" role="status" aria-live="polite"></small></form></div>
-<div id="read" hidden><button id="line"><span class="verse" id="future" aria-hidden="true"></span><span class="verse" id="old" aria-hidden="true"></span><span class="verse" id="text" aria-live="polite"></span><span id="mark" aria-hidden="true"></span></button></div>
+<div id="read" hidden><button id="line"><span class="verse" id="trailTop" aria-hidden="true"></span><span class="verse" id="farOld" aria-hidden="true"></span><span class="verse" id="old" aria-hidden="true"></span><span class="verse" id="text" aria-live="polite"></span><span class="verse" id="future" aria-hidden="true"></span><span class="verse" id="farFuture" aria-hidden="true"></span><span class="verse" id="trailBottom" aria-hidden="true"></span><span id="mark" aria-hidden="true"></span></button></div>
 <div id="rest" hidden><div class="caps">La Compagnia</div><h1 id="heading"></h1><p id="message"></p><button class="primary" id="again"></button><button id="lockRest">Blocca</button></div>
 </section>
 <div id="control" hidden><div id="readingRates"><div id="rates"><div class="speed-label"><label for="speed">Velocità di lettura</label><output id="speedValue" for="speed">190</output></div><input id="speed" type="range" min="80" max="800" step="5" value="190" aria-label="Velocità di lettura"><div class="speed-ends"><span>Lenta</span><span>Massima</span></div></div></div><div class="row reader-nav"><button id="prev" class="circ" aria-label="Riga precedente">← Indietro</button><button id="auto" class="primary">Ⅱ Pausa</button><button id="next" class="circ" aria-label="Riga successiva">Avanti →</button></div></div>
@@ -85,10 +117,32 @@ let motion=true;
 function syncMotion(){document.documentElement.classList.toggle('motion',motion);for(const id of ['effect']){$(id).textContent=motion?'Effetto: sì':'Effetto: no';$(id).setAttribute('aria-pressed',String(motion))}}
 $('effect').onclick=()=>{motion=!motion;syncMotion();if(mode==='read')display(0)};syncMotion();
 let pos=0,mode='intro',running=false,timer,frame;
-function size(){for(const id of ['old','text','future']){let el=$(id);el.style.fontSize=Math.min(43,innerWidth*.06)+'px';let m=el.offsetWidth;if(m>innerWidth*.91)el.style.fontSize=parseFloat(el.style.fontSize)*innerWidth*.91/m+'px'}}
-function pose(k){return {transform:'translateY('+(k*Math.min(76,Math.max(44,window.innerHeight*.07)))+'px) scale('+(k ? .93 : 1)+')',filter:'blur('+(Math.abs(k)*2)+'px)',opacity:[1,.52,0][Math.abs(k)]}}
-function frameLines(dir){for(const [id,k] of [['old',-1],['text',0],['future',1]]){const el=$(id);el.getAnimations?.().forEach(a=>a.cancel());el.textContent=k&&!motion?'':lines[pos+k]||'';if(motion&&dir&&el.textContent)el.animate?.([pose(k+dir),pose(k)],{duration:transitionTime(),easing:'cubic-bezier(.42,0,.22,1)'})}}
-function show(state){mode=state;for(const id of ['intro','read','rest'])$(id).hidden=state!==id;$('control').hidden=$('readerTop').hidden=state!=='read';draw()}
+const verseSlots=[['trailTop',-3],['farOld',-2],['old',-1],['text',0],['future',1],['farFuture',2],['trailBottom',3]];
+let rowStep=45;
+function pose(k){const a=Math.abs(k);return {transform:'translateY('+(k*rowStep)+'px) scale('+(a>=2?.95:1)+')',filter:'blur('+(a>=3?3:a===2?2:0)+'px)',opacity:a>=3?0:a===2?.46:1}}
+function size(){
+ const height=$('line').clientHeight||245;
+ rowStep=Math.max(16,(height-16)/5.15);
+ let font=Math.min(43,innerWidth*.062,rowStep*.78);
+ for(const [id] of verseSlots){const el=$(id);el.style.fontSize=font+'px'}
+ for(const [id,k] of verseSlots){if(Math.abs(k)>2)continue;const el=$(id),w=el.offsetWidth;if(w>innerWidth*.92)font=Math.min(font,parseFloat(el.style.fontSize)*innerWidth*.92/w)}
+ for(const [id,k] of verseSlots){const el=$(id);el.style.fontSize=font+'px';Object.assign(el.style,pose(k))}
+}
+function frameLines(dir){
+ for(const [id,k] of verseSlots){
+  const el=$(id);el.getAnimations?.().forEach(a=>a.cancel());
+  const outgoing=(k===-3&&dir===1)||(k===3&&dir===-1);
+  el.textContent=(!motion&&k!==0)||(Math.abs(k)>2&&!outgoing)?'':lines[pos+k]||'';
+ }
+ size();
+ if(motion&&dir)for(const [id,k] of verseSlots){
+  const el=$(id);if(!el.textContent)continue;
+  const animation=el.animate?.([pose(k+dir),pose(k)],{duration:transitionTime(),easing:'cubic-bezier(.42,0,.22,1)'});
+  if(animation&&Math.abs(k)>2)animation.onfinish=()=>{el.textContent=''};
+ }
+}
+function clearVerses(){for(const [id] of verseSlots){const el=$(id);el.getAnimations?.().forEach(a=>a.cancel());el.textContent=''}}
+function show(state){mode=state;document.documentElement.classList.toggle('reading',state==='read');for(const id of ['intro','read','rest'])$(id).hidden=state!==id;$('control').hidden=$('readerTop').hidden=state!=='read';draw()}
 function stop(){running=false;clearTimeout(timer);$('auto').textContent='▶  Riprendi'}
 const blend=(a,b,t)=>a+(b-a)*Math.max(0,Math.min(1,t));
 function transitionTime(){const v=Number($('speed').value);return Math.round(v<=450?blend(1450,500,(v-190)/260):blend(500,280,(v-450)/350))}
@@ -122,13 +176,13 @@ $('unlockForm').onsubmit=async e=>{
 };
 function lock(){
  stop();seekWasPlaying=null;
- for(const id of ['old','text','future']){$(id).getAnimations?.().forEach(a=>a.cancel());$(id).textContent=''}
+ clearVerses()
  lines=[];pos=0;$('password').value='';passwordVisibility(false);$('unlockStatus').textContent='';show('intro')
 }
 $('lockRest').onclick=lock;$('lock').onclick=()=>{$('dialog').close();lock()};
-function display(direction=0){if(mode!=='read')show('read');$('line').className=direction<0?'back':'';frameLines(direction);$('mark').textContent='NOOZONA  ·  '+String(pos+1).padStart(3,'0');$('mark').style.transform='translateX('+((pos%3)-1)*12+'%)';$('positionValue').textContent='Riga '+(pos+1)+' di '+lines.length;$('seek').value=String(pos);$('seek').setAttribute('aria-valuetext','Riga '+(pos+1)+' di '+lines.length);$('prev').disabled=!pos;$('next').ariaLabel=pos===lines.length-1?'Concludi':'Riga successiva';size();try{localStorage.setItem('noozona-sealed-v7',pos)}catch{}later()}
+function display(direction=0){if(mode!=='read')show('read');$('line').className=direction<0?'back':'';frameLines(direction);$('mark').textContent='NOOZONA  ·  '+String(pos+1).padStart(3,'0');$('mark').style.transform='translateX('+((pos%3)-1)*12+'%)';$('positionValue').textContent='Riga '+(pos+1)+' di '+lines.length;$('seek').value=String(pos);$('seek').setAttribute('aria-valuetext','Riga '+(pos+1)+' di '+lines.length);$('prev').disabled=!pos;$('next').ariaLabel=pos===lines.length-1?'Concludi':'Riga successiva';try{localStorage.setItem('noozona-sealed-v7',pos)}catch{}later()}
 
-function rest(end){stop();seekWasPlaying=null;$('future').textContent='';$('old').textContent='';$('text').textContent='';$('heading').textContent=end?'Fine del Capitolo Sigillato':'Lettura sospesa';$('message').textContent=end?'':'Puoi riprendere dalla riga '+(pos+1)+'.';$('again').textContent=end?'Rileggi':'Riprendi';show('rest');if(end){pos=0;try{localStorage.removeItem('noozona-sealed-v7')}catch{}}}
+function rest(end){stop();seekWasPlaying=null;clearVerses();$('heading').textContent=end?'Fine del Capitolo Sigillato':'Lettura sospesa';$('message').textContent=end?'':'Puoi riprendere dalla riga '+(pos+1)+'.';$('again').textContent=end?'Rileggi':'Riprendi';show('rest');if(end){pos=0;try{localStorage.removeItem('noozona-sealed-v7')}catch{}}}
 function move(n){if(mode!=='read')return;if(pos+n>=lines.length)return rest(true);pos=Math.max(0,pos+n);display(n)}
 function toggle(){if(running)return stop();running=true;$('auto').textContent='Ⅱ  Pausa';later()}
 function beginReading(){if(!lines.length)return;stop();display(0);toggle()}
