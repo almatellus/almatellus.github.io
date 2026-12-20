@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>NOOZONA · Il libricino · V4</title>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>NOOZONA · Il libricino · V5</title>
 <style>
 *{box-sizing:border-box} [hidden]{display:none!important}
 :root{color-scheme:dark;--bg:#0b201f;--gold:#e4c28a;--muted:#aec3b8;--paper:#f9f1dc;--ink:#302820}
@@ -57,8 +57,8 @@ html.reading,html.reading body{height:100%;overflow:hidden}
 .sheet-back{transform:rotateY(180deg);background:linear-gradient(100deg,#dfd0ad,#faf2de 17%,#f6ead0 85%,#d1bf98);box-shadow:-7px 7px 14px #0005}
 .flipping-sheet.forward{animation:sheetForward .45s cubic-bezier(.36,.06,.22,1) forwards}
 .flipping-sheet.backward{animation:sheetBackward .45s cubic-bezier(.36,.06,.22,1) forwards}
-@keyframes sheetForward{0%{transform:rotateY(0)}100%{transform:rotateY(-178deg)}}
-@keyframes sheetBackward{0%{transform:rotateY(0)}100%{transform:rotateY(178deg)}}
+@keyframes sheetForward{0%{transform:rotateY(0);opacity:1}72%{transform:rotateY(-72deg);opacity:1}100%{transform:rotateY(-90deg);opacity:0}}
+@keyframes sheetBackward{0%{transform:rotateY(0);opacity:1}72%{transform:rotateY(72deg);opacity:1}100%{transform:rotateY(90deg);opacity:0}}
 @media (orientation:landscape) and (max-height:650px){
  .reading main{width:min(100%,1050px);padding:4px 8px 8px}
  .reading header{padding:2px 4px 5px}
@@ -83,8 +83,8 @@ html.reading,html.reading body{height:100%;overflow:hidden}
 .flipping-sheet.touch-flip.backward .sheet-face::after{inset:0 auto 0 0;transform:scaleX(-1)}
 .flipping-sheet.touch-flip.forward{animation:touchForward .65s cubic-bezier(.42,0,.24,1) forwards}
 .flipping-sheet.touch-flip.backward{animation:touchBackward .65s cubic-bezier(.42,0,.24,1) forwards}
-@keyframes touchForward{0%{transform:scaleX(1);opacity:1}32%{transform:scaleX(.82) skewY(-1deg);opacity:1}72%{transform:scaleX(.24) skewY(-3deg);opacity:1}100%{transform:scaleX(.015);opacity:.2}}
-@keyframes touchBackward{0%{transform:scaleX(1);opacity:1}32%{transform:scaleX(.82) skewY(1deg);opacity:1}72%{transform:scaleX(.24) skewY(3deg);opacity:1}100%{transform:scaleX(.015);opacity:.2}}
+@keyframes touchForward{0%{transform:scaleX(1);opacity:1}32%{transform:scaleX(.82) skewY(-1deg);opacity:1}72%{transform:scaleX(.24) skewY(-3deg);opacity:1}100%{transform:scaleX(0);opacity:0}}
+@keyframes touchBackward{0%{transform:scaleX(1);opacity:1}32%{transform:scaleX(.82) skewY(1deg);opacity:1}72%{transform:scaleX(.24) skewY(3deg);opacity:1}100%{transform:scaleX(0);opacity:0}}
 @media (prefers-reduced-motion:reduce){.flipping-sheet.touch-flip.forward,.flipping-sheet.touch-flip.backward{animation-duration:.25s;animation-timing-function:ease-out}}
 
 /* A single readable right-hand page, with the opposite leaf and binding visible. */
@@ -93,13 +93,13 @@ html.reading,html.reading body{height:100%;overflow:hidden}
  width:94%;margin:7px auto 9px;min-height:0;
 }
 .book::before{
- content:"";position:absolute;z-index:0;left:0;top:3px;bottom:2px;
+ content:"";position:absolute;z-index:0;left:0;top:0;bottom:0;
  width:calc(var(--leaf) + 10px);border:1px solid #c6b28b;border-right:0;
- border-radius:10px 1px 2px 9px / 17px 3px 4px 14px;
+ border-radius:8px 2px 2px 8px / 13px 5px 4px 10px;
  background:
   linear-gradient(90deg,#c7b18b 0,#e1d1b0 4%,#f2e7cb 12%,#f8efd8 45%,#e9d8b7 74%,#b49a6d 95%,#947a51 100%);
- box-shadow:-2px 3px 0 #b8a482,-4px 5px 0 #8e7c5c,-5px 8px 18px #0005;
- transform-origin:right center;transform:skewY(-.6deg);
+ box-shadow:-1px 3px 0 #d9c8a8,-2px 5px 0 #c6b392,-4px 7px 0 #a69270,-6px 11px 20px #0006;
+ transform-origin:right center;
 }
 .book::after{
  content:"";position:absolute;z-index:3;top:1px;bottom:1px;left:calc(var(--leaf) - 5px);width:15px;
@@ -124,7 +124,7 @@ html.reading,html.reading body{height:100%;overflow:hidden}
  .reading .book .paper{padding-left:clamp(25px,5vw,48px);padding-right:clamp(20px,4vw,36px)}
 }
 </style></head>
-<body><main><header><span class="brand">NOOZONA</span><span class="version">Libricino · V4</span></header>
+<body><main><header><span class="brand">NOOZONA</span><span class="version">Libricino · V5</span></header>
 <section id="gate"><h1>Capitolo Sigillato</h1><form id="unlock"><label for="password">Password</label><div class="password-field"><input type="password" id="password" autocomplete="off" autocapitalize="off" spellcheck="false" required><button id="reveal" type="button" aria-controls="password" aria-pressed="false">Mostra</button></div><button class="primary" type="submit" id="enter">Entra</button><p id="status" role="status"></p></form></section>
 <section id="reader" hidden><div class="reader-head"><button id="restart">↺ Dall’inizio</button><button id="lock">Blocca</button></div>
 <div class="book" id="book"><article class="paper" id="paper" tabindex="0" role="button" aria-label="Sfoglia la pagina"><div id="pageText" class="page-text" aria-live="polite"></div><span class="page-number" id="pageNumber"></span></article></div>
