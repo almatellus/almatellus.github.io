@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>NOOZONA · Il libricino · V2</title>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>NOOZONA · Il libricino · V3</title>
 <style>
 *{box-sizing:border-box} [hidden]{display:none!important}
 :root{color-scheme:dark;--bg:#0b201f;--gold:#e4c28a;--muted:#aec3b8;--paper:#f9f1dc;--ink:#302820}
@@ -75,9 +75,19 @@ html.reading,html.reading body{height:100%;overflow:hidden}
  .reading .book .page-text.title{font-size:clamp(27px,9vh,38px)}
  .reading .book .page-number{bottom:6px}
 }
-@media (prefers-reduced-motion:reduce){.flipping-sheet{display:none;animation:none!important}}
+/* Touch/WebView fallback: a visible hinged sheet without 3D backface rendering. */
+.flipping-sheet.touch-flip{transform-style:flat;-webkit-transform-style:flat;will-change:transform,opacity;overflow:visible}
+.flipping-sheet.touch-flip .sheet-face{backface-visibility:visible;-webkit-backface-visibility:visible}
+.flipping-sheet.touch-flip .sheet-back{display:none}
+.flipping-sheet.touch-flip .sheet-face::after{content:"";position:absolute;inset:0 0 0 auto;width:22%;background:linear-gradient(90deg,transparent,#9d835031 70%,#967a44a0);pointer-events:none}
+.flipping-sheet.touch-flip.backward .sheet-face::after{inset:0 auto 0 0;transform:scaleX(-1)}
+.flipping-sheet.touch-flip.forward{animation:touchForward .65s cubic-bezier(.42,0,.24,1) forwards}
+.flipping-sheet.touch-flip.backward{animation:touchBackward .65s cubic-bezier(.42,0,.24,1) forwards}
+@keyframes touchForward{0%{transform:scaleX(1);opacity:1}32%{transform:scaleX(.82) skewY(-1deg);opacity:1}72%{transform:scaleX(.24) skewY(-3deg);opacity:1}100%{transform:scaleX(.015);opacity:.2}}
+@keyframes touchBackward{0%{transform:scaleX(1);opacity:1}32%{transform:scaleX(.82) skewY(1deg);opacity:1}72%{transform:scaleX(.24) skewY(3deg);opacity:1}100%{transform:scaleX(.015);opacity:.2}}
+@media (prefers-reduced-motion:reduce){.flipping-sheet.touch-flip.forward,.flipping-sheet.touch-flip.backward{animation-duration:.25s;animation-timing-function:ease-out}}
 </style></head>
-<body><main><header><span class="brand">NOOZONA</span><span class="version">Libricino · V2</span></header>
+<body><main><header><span class="brand">NOOZONA</span><span class="version">Libricino · V3</span></header>
 <section id="gate"><h1>Capitolo Sigillato</h1><form id="unlock"><label for="password">Password</label><div class="password-field"><input type="password" id="password" autocomplete="off" autocapitalize="off" spellcheck="false" required><button id="reveal" type="button" aria-controls="password" aria-pressed="false">Mostra</button></div><button class="primary" type="submit" id="enter">Entra</button><p id="status" role="status"></p></form></section>
 <section id="reader" hidden><div class="reader-head"><button id="restart">↺ Dall’inizio</button><button id="lock">Blocca</button></div>
 <div class="book" id="book"><article class="paper" id="paper" tabindex="0" role="button" aria-label="Sfoglia la pagina"><div id="pageText" class="page-text" aria-live="polite"></div><span class="page-number" id="pageNumber"></span></article></div>
@@ -141,9 +151,9 @@ function render(direction=0){
 function clearSheet(){const old=$('book').querySelector('.flipping-sheet');if(old)old.remove()}
 function animateTurn(delta){
  clearSheet();
- if(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return;
+ const mobile=window.matchMedia?.('(pointer:coarse)').matches||(typeof navigator!=='undefined'&&navigator.maxTouchPoints>0);const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
  const paper=$('paper'),oldText=$('pageText'),sheet=document.createElement('div'),front=document.createElement('div'),back=document.createElement('div');
- sheet.className='flipping-sheet';sheet.setAttribute('aria-hidden','true');
+ sheet.className='flipping-sheet'+(mobile||reduced?' touch-flip':'');sheet.setAttribute('aria-hidden','true');
  front.className='sheet-face';back.className='sheet-face sheet-back';
  const style=getComputedStyle(paper);front.style.padding=style.padding;
  const copy=oldText.cloneNode(true);copy.removeAttribute('id');copy.removeAttribute('aria-live');const ts=getComputedStyle(oldText);copy.style.fontSize=ts.fontSize;copy.style.lineHeight=ts.lineHeight;
@@ -151,7 +161,7 @@ function animateTurn(delta){
  front.append(copy,num);sheet.append(front,back);$('book').append(sheet);
  void sheet.offsetWidth;sheet.classList.add(delta>0?'forward':'backward');
  let cleanup=()=>{sheet.remove();copy.textContent=''};
- sheet.addEventListener('animationend',cleanup,{once:true});setTimeout(cleanup,550);
+ sheet.addEventListener('animationend',cleanup,{once:true});setTimeout(cleanup,850);
 }
 function turn(delta){if(!$('reader').hidden&&index+delta>=0&&index+delta<pages.length){animateTurn(delta);index+=delta;render()}}
 function lock(){
