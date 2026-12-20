@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>NOOZONA · Il libricino · V3</title>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>NOOZONA · Il libricino · V4</title>
 <style>
 *{box-sizing:border-box} [hidden]{display:none!important}
 :root{color-scheme:dark;--bg:#0b201f;--gold:#e4c28a;--muted:#aec3b8;--paper:#f9f1dc;--ink:#302820}
@@ -86,8 +86,45 @@ html.reading,html.reading body{height:100%;overflow:hidden}
 @keyframes touchForward{0%{transform:scaleX(1);opacity:1}32%{transform:scaleX(.82) skewY(-1deg);opacity:1}72%{transform:scaleX(.24) skewY(-3deg);opacity:1}100%{transform:scaleX(.015);opacity:.2}}
 @keyframes touchBackward{0%{transform:scaleX(1);opacity:1}32%{transform:scaleX(.82) skewY(1deg);opacity:1}72%{transform:scaleX(.24) skewY(3deg);opacity:1}100%{transform:scaleX(.015);opacity:.2}}
 @media (prefers-reduced-motion:reduce){.flipping-sheet.touch-flip.forward,.flipping-sheet.touch-flip.backward{animation-duration:.25s;animation-timing-function:ease-out}}
+
+/* A single readable right-hand page, with the opposite leaf and binding visible. */
+.reading .book{
+ --leaf:clamp(28px,11%,65px);
+ width:94%;margin:7px auto 9px;min-height:0;
+}
+.book::before{
+ content:"";position:absolute;z-index:0;left:0;top:3px;bottom:2px;
+ width:calc(var(--leaf) + 10px);border:1px solid #c6b28b;border-right:0;
+ border-radius:10px 1px 2px 9px / 17px 3px 4px 14px;
+ background:
+  linear-gradient(90deg,#c7b18b 0,#e1d1b0 4%,#f2e7cb 12%,#f8efd8 45%,#e9d8b7 74%,#b49a6d 95%,#947a51 100%);
+ box-shadow:-2px 3px 0 #b8a482,-4px 5px 0 #8e7c5c,-5px 8px 18px #0005;
+ transform-origin:right center;transform:skewY(-.6deg);
+}
+.book::after{
+ content:"";position:absolute;z-index:3;top:1px;bottom:1px;left:calc(var(--leaf) - 5px);width:15px;
+ background:linear-gradient(90deg,transparent 0,#7a624b33 28%,#4b382d64 40%,#967a4e40 52%,#fff5dc21 73%,transparent 100%);
+ border-radius:45% 30% 30% 45% / 3% 3% 3% 3%;pointer-events:none;
+}
+.book .paper{
+ position:relative;z-index:1;margin-left:var(--leaf);width:calc(100% - var(--leaf));height:100%;
+ border-radius:2px 8px 8px 2px / 5px 13px 10px 4px;
+ background:linear-gradient(90deg,#bca47c 0,#d8c6a4 4px,#ebddbf 11px,#f9f1dc 25px,#f9f1dc 94%,#f2e5ca 99%,#d4c19b);
+ padding-left:clamp(22px,6.6vw,40px);padding-right:clamp(17px,5vw,36px);
+ box-shadow:1px 3px 0 #d9c8a8,2px 5px 0 #c6b392,4px 7px 0 #a69270,6px 11px 20px #0006;
+}
+.book .flipping-sheet{inset:0 0 0 var(--leaf)}
+.book .sheet-face{
+ border-radius:2px 8px 8px 2px / 5px 13px 10px 4px;
+ background:linear-gradient(90deg,#bca47c 0,#d8c6a4 4px,#ebddbf 11px,#f9f1dc 25px,#f9f1dc 94%,#f2e5ca 99%,#d4c19b);
+}
+.book .sheet-back{background:linear-gradient(100deg,#dfd0ad,#faf2de 17%,#f6ead0 85%,#d1bf98)}
+@media(orientation:landscape) and (max-height:650px){
+ .reading .book{--leaf:clamp(34px,10%,75px);width:96%;height:calc(100% - 14px);margin:7px auto}
+ .reading .book .paper{padding-left:clamp(25px,5vw,48px);padding-right:clamp(20px,4vw,36px)}
+}
 </style></head>
-<body><main><header><span class="brand">NOOZONA</span><span class="version">Libricino · V3</span></header>
+<body><main><header><span class="brand">NOOZONA</span><span class="version">Libricino · V4</span></header>
 <section id="gate"><h1>Capitolo Sigillato</h1><form id="unlock"><label for="password">Password</label><div class="password-field"><input type="password" id="password" autocomplete="off" autocapitalize="off" spellcheck="false" required><button id="reveal" type="button" aria-controls="password" aria-pressed="false">Mostra</button></div><button class="primary" type="submit" id="enter">Entra</button><p id="status" role="status"></p></form></section>
 <section id="reader" hidden><div class="reader-head"><button id="restart">↺ Dall’inizio</button><button id="lock">Blocca</button></div>
 <div class="book" id="book"><article class="paper" id="paper" tabindex="0" role="button" aria-label="Sfoglia la pagina"><div id="pageText" class="page-text" aria-live="polite"></div><span class="page-number" id="pageNumber"></span></article></div>
