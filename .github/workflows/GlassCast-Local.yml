@@ -1,0 +1,66 @@
+name: GlassCast Local
+on:
+  push:
+    branches: ['build/glasscast-local-20261222']
+    paths: ['.github/workflows/GlassCast-Local.yml']
+permissions:
+  contents: read
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: YangJongWon/glasscast
+          ref: 144cf758894dd639542539720f224b9a2b94e2b0
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Disable HTTP and Bonjour
+        shell: python
+        run: |
+          from pathlib import Path
+          import re
+          root = Path('android/app/src/main')
+          app = root / 'java/dev/glasscast/GlassCastApplication.kt'
+          s = app.read_text()
+          assert s.count('server.start()') == 1
+          app.write_text(s.replace('server.start()', '// Local preview only'))
+          server = app.parent / 'server/MjpegServer.kt'
+          s = server.read_text()
+          a = s.index('  fun start() {')
+          b = s.index('  @Synchronized', a)
+          s = s[:a] + '  fun start() = Unit\n\n' + s[b:]
+          assert 'ServerSocket()' not in s and 'socket.bind(' not in s
+          server.write_text(s)
+          manifest = root / 'AndroidManifest.xml'
+          s = manifest.read_text().replace('<manifest ', '<manifest xmlns:tools="http://schemas.android.com/tools" ', 1)
+          for p in ['INTERNET','ACCESS_NETWORK_STATE','ACCESS_WIFI_STATE','CHANGE_WIFI_MULTICAST_STATE']:
+              tag = f'<uses-permission android:name="android.permission.{p}" />'
+              assert s.count(tag) == 1
+              s = s.replace(tag, tag.replace('/>', 'tools:node="remove" />'))
+          manifest.write_text(s)
+      - name: Assemble
+        working-directory: android
+        run: bash gradlew :app:assembleDebug
+      - name: Verify permissions and package
+        run: |
+          set -eu
+          cp android/app/build/outputs/apk/debug/app-debug.apk GlassCast-Local.apk
+          tools=$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)
+          "$tools/apksigner" verify GlassCast-Local.apk
+          "$tools/aapt" dump permissions GlassCast-Local.apk > permissions.txt
+          cat permissions.txt
+          if grep -Fq android.permission.INTERNET permissions.txt; then exit 1; fi
+          sha256sum GlassCast-Local.apk > SHA256.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GlassCast-Local
+          path: |
+            GlassCast-Local.apk
+            SHA256.txt
+            permissions.txt
+          retention-days: 1
