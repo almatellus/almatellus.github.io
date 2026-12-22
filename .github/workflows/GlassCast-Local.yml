@@ -42,24 +42,68 @@ jobs:
               assert s.count(tag) == 1
               s = s.replace(tag, tag.replace('/>', 'tools:node="remove" />'))
           manifest.write_text(s)
+          src = root / 'java/dev/glasscast'
+          network = src / 'NetworkInfo.kt'
+          network.write_text("""package dev.glasscast
+          import android.content.Context
+          object NetworkInfo {
+            fun localIPv4Address(context: Context): String? = null
+            fun viewerUrl(context: Context): String? = null
+          }
+          """)
+          svc = src / 'server/StreamService.kt'
+          s = svc.read_text()
+          s = s[:s.index('    if (wifiLock == null)')] + s[s.index('  }\n\n  private fun buildNotification'):]
+          s = s.replace('    val url = NetworkInfo.viewerUrl(this)', '')
+          s = s[:s.index('.setContentText(')] + '.setContentText("Anteprima locale degli occhiali")\n        ' + s[s.index('.setContentIntent('):]
+          svc.write_text(s)
+          app.write_text(app.read_text().replace('    super.onCreate()', '''    super.onCreate()
+              val previous = Thread.getDefaultUncaughtExceptionHandler()
+              Thread.setDefaultUncaughtExceptionHandler { thread, error ->
+                runCatching {
+                  val trace = generateSequence(error) { it.cause }.take(6).joinToString("\\n") { e ->
+                    e.javaClass.name + "\\n" + e.stackTrace.take(7).joinToString("\\n")
+                  }
+                  java.io.File(filesDir, "last-error.txt").writeText(trace.take(6000))
+                }
+                previous?.uncaughtException(thread, error)
+              }'''))
+          activity = src / 'MainActivity.kt'
+          s = activity.read_text().replace('    enableEdgeToEdge()', '''    val report = java.io.File(filesDir, "last-error.txt")
+              if (report.exists()) {
+                val message = runCatching { report.readText() }.getOrDefault("Errore di avvio")
+                report.delete()
+                val body = android.widget.TextView(this).apply {
+                  text = message
+                  setTextIsSelectable(true)
+                  setPadding(30, 30, 30, 30)
+                }
+                android.app.AlertDialog.Builder(this).setTitle("GlassCast 2 - ultimo errore")
+                  .setView(android.widget.ScrollView(this).apply { addView(body) })
+                  .setPositiveButton("Chiudi", null).show()
+              }
+              enableEdgeToEdge()''')
+          activity.write_text(s)
+          build = root.parent.parent / 'build.gradle.kts'
+          build.write_text(build.read_text().replace('versionCode = 1','versionCode = 2').replace('versionName = "0.1.0"', 'versionName = "0.1.1-local"'))
       - name: Assemble
         working-directory: android
         run: bash gradlew :app:assembleDebug
       - name: Verify permissions and package
         run: |
           set -eu
-          cp android/app/build/outputs/apk/debug/app-debug.apk GlassCast-Local.apk
+          cp android/app/build/outputs/apk/debug/app-debug.apk GlassCast-Local-v2.apk
           tools=$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)
-          "$tools/apksigner" verify GlassCast-Local.apk
-          "$tools/aapt" dump permissions GlassCast-Local.apk > permissions.txt
+          "$tools/apksigner" verify GlassCast-Local-v2.apk
+          "$tools/aapt" dump permissions GlassCast-Local-v2.apk > permissions.txt
           cat permissions.txt
           if grep -Fq android.permission.INTERNET permissions.txt; then exit 1; fi
-          sha256sum GlassCast-Local.apk > SHA256.txt
+          sha256sum GlassCast-Local-v2.apk > SHA256.txt
       - uses: actions/upload-artifact@v4
         with:
-          name: GlassCast-Local
+          name: GlassCast-Local-v2
           path: |
-            GlassCast-Local.apk
+            GlassCast-Local-v2.apk
             SHA256.txt
             permissions.txt
           retention-days: 1
