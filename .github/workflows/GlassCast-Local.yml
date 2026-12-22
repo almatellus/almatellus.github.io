@@ -2,7 +2,6 @@ name: GlassCast Local
 on:
   push:
     branches: ['build/glasscast-local-20261222']
-    paths: ['.github/workflows/GlassCast-Local.yml']
 permissions:
   contents: read
 jobs:
