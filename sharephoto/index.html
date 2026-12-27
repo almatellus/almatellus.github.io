@@ -3,47 +3,57 @@ layout: default
 title: SharePhoto
 body_class: page-sharephoto
 permalink: /sharephoto/
-description: "Cerca Bruno Laudadio tra i volti di Google Foto e condividi con lui un ricordo."
-og_title: "SharePhoto · Hai una foto di me che non ho mai visto?"
+description: "Scambiatevi le foto che vi siete fatti negli anni. Basta un link su WhatsApp per sfogliare l’album senza scaricare tutte le immagini."
+og_title: "SharePhoto · Le foto che ti mancano le hanno i tuoi amici"
 ---
 <style>
 .page-sharephoto .site-header{position:relative}
 .page-sharephoto #contenuto{display:flow-root}
 
-#bruno{max-width:660px;margin:clamp(24px,6vw,72px) auto;padding:0 20px;text-align:center;color:#0b3440}
-#bruno .project{font-weight:750;letter-spacing:.07em;color:#19635c}
-#bruno h1{font:700 clamp(2rem,6vw,3.5rem)/1.07 Georgia,serif;letter-spacing:-.035em;margin:12px auto 20px;color:inherit}
-#bruno p{font-size:1.1rem;line-height:1.5;margin:12px auto;max-width:460px}
-#bruno .email{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 12px;margin:18px auto}
-#bruno strong{user-select:all;overflow-wrap:anywhere}
-#bruno button{background:transparent;color:#125467;border:0;text-decoration:underline;font:inherit;min-height:44px;cursor:pointer}
-#bruno a{display:inline-block;background:#0b3440;color:white;border-radius:32px;padding:15px 25px;font-weight:bold;text-decoration:none}
-#bruno a:hover{background:#185456}
-#bruno .guida{margin:28px auto;text-align:left;max-width:510px;border-top:1px solid #c9d6d3;padding-top:22px}
-#bruno h2{font:700 1.65rem/1.15 Georgia,serif;color:#0b3440;margin:0 0 16px}
-#bruno ol{padding:0;margin:0;list-style:none;counter-reset:fase}
-#bruno li{counter-increment:fase;position:relative;padding:14px 0 14px 44px;line-height:1.55;border-bottom:1px solid #d5dfdc;font-size:1.05rem}
-#bruno li:before{content:counter(fase);position:absolute;left:0;top:12px;width:32px;line-height:32px;text-align:center;border-radius:50%;background:#0b3440;color:white;font-weight:700}
-#bruno figure{background:white;border-radius:14px;padding:10px;margin:12px 0 0;text-align:center}
-#bruno figure img{display:block;width:100%;height:auto}
-#bruno figcaption{font-size:.93rem;font-weight:700;color:#125467;margin-top:5px}
-#bruno .guida p{font-size:.98rem;line-height:1.5;margin:10px 0}
-#bruno .avviso{background:#fff2d6;padding:12px;border-left:3px solid #bf8d35}
-#bruno .comando{color:#075eb3;font-weight:bold}
-#bruno .dots{display:inline-block;background:#e6e9ef;color:#444d5e;letter-spacing:1px;padding:0 6px;border-radius:20px;white-space:nowrap}
-#bruno .freccia{background:#147b48;color:white;display:inline-block;border-radius:50%;text-align:center;width:26px;line-height:26px}
+#sharephoto{max-width:660px;margin:clamp(24px,6vw,72px) auto;padding:0 20px;text-align:center;color:#0b3440}
+#sharephoto .project{font-weight:750;letter-spacing:.07em;color:#19635c}
+#sharephoto h1{font:700 clamp(2rem,6vw,3.5rem)/1.07 Georgia,serif;letter-spacing:-.035em;margin:12px auto 20px;color:inherit}
+#sharephoto p{font-size:1.1rem;line-height:1.5;margin:12px auto;max-width:460px}
+#sharephoto .email{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 12px;margin:18px auto}
+#sharephoto strong{user-select:all;overflow-wrap:anywhere}
+#sharephoto button{background:transparent;color:#125467;border:0;text-decoration:underline;font:inherit;min-height:44px;cursor:pointer}
+#sharephoto a{display:inline-block;background:#0b3440;color:white;border-radius:32px;padding:15px 25px;font-weight:bold;text-decoration:none}
+#sharephoto a:hover{background:#185456}
+#sharephoto .guida{margin:28px auto;text-align:left;max-width:510px;border-top:1px solid #c9d6d3;padding-top:22px}
+#sharephoto h2{font:700 1.65rem/1.15 Georgia,serif;color:#0b3440;margin:0 0 16px}
+#sharephoto ol{padding:0;margin:0;list-style:none;counter-reset:fase}
+#sharephoto li{counter-increment:fase;position:relative;padding:14px 0 14px 44px;line-height:1.55;border-bottom:1px solid #d5dfdc;font-size:1.05rem}
+#sharephoto li:before{content:counter(fase);position:absolute;left:0;top:12px;width:32px;line-height:32px;text-align:center;border-radius:50%;background:#0b3440;color:white;font-weight:700}
+#sharephoto figure{background:white;border-radius:14px;padding:10px;margin:12px 0 0;text-align:center}
+#sharephoto figure img{display:block;width:100%;height:auto}
+#sharephoto figcaption{font-size:.93rem;font-weight:700;color:#125467;margin-top:5px}
+#sharephoto .guida p{font-size:.98rem;line-height:1.5;margin:10px 0}
+#sharephoto .avviso{background:#fff2d6;padding:12px;border-left:3px solid #bf8d35}
+#sharephoto .comando{color:#075eb3;font-weight:bold}
+#sharephoto .dots{display:inline-block;background:#e6e9ef;color:#444d5e;letter-spacing:1px;padding:0 6px;border-radius:20px;white-space:nowrap}
+#sharephoto .freccia{background:#147b48;color:white;display:inline-block;border-radius:50%;text-align:center;width:26px;line-height:26px}
+#sharephoto .benefit{margin:22px auto;padding:16px;background:#e2f0ed;border-radius:14px;max-width:510px}
+#sharephoto .benefit b{display:block;color:#125467;font-size:1.2rem;margin-bottom:4px}
+#sharephoto .actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+#sharephoto .actions a{padding:14px 18px}
+#sharephoto .actions .invite{color:#0b3440;border:1px solid #0b3440;background:transparent}
+#sharephoto .actions .invite:hover{background:#e2f0ed}
+#sharephoto a.web{background:none;color:#125467;text-decoration:underline;padding:8px 0}
+#sharephoto #bruno{border-top:1px solid #c9d6d3;margin:32px auto;padding-top:24px;max-width:510px}
+#sharephoto h1{text-wrap:balance}
 </style>
-<article id="bruno">
+<article id="sharephoto">
 <div class="project">SharePhoto</div>
-<h1>Hai una foto di me che non ho mai visto?</h1>
-<p>Sono Bruno Laudadio, presidente di Alma Tellus.</p>
-<p id="album">Hai una foto da regalarmi? Condividila con me su Google Foto usando questo indirizzo.</p>
-<div class="email"><strong id="indirizzo">bruno.laudadio@gmail.com</strong>
-<button type="button" id="copia" aria-live="polite">Copia indirizzo</button></div>
-<a href="https://photos.google.com/people" target="_blank" rel="noopener noreferrer">Apri i volti su Google Foto ↗</a>
+<h1>Le foto che ti mancano le hanno i tuoi amici.</h1>
+<p id="album">Chiedi a un amico di mostrarti le foto che ti ha scattato negli anni. Poi cerca le sue in Google Foto e regalagli un album anche tu.</p>
+<p class="benefit"><b>Un solo link su WhatsApp.</b>Ognuno sfoglia il suo album online e salva solo le foto che vuole, senza riempire la chat o la memoria del telefono.</p>
+<div class="actions">
+<a href="#guida">Come creare l’album ↓</a>
+<a class="invite" href="https://wa.me/?text=Hai%20delle%20foto%20di%20me%20che%20non%20ho%20mai%20visto%3F%20Mi%20piacerebbe%20vederle!%20Ti%20va%20di%20scambiarci%20un%20album%20a%20testa%3F%20Su%20WhatsApp%20basta%20un%20link%2C%20senza%20scaricare%20tutte%20le%20foto.%0A%0Ahttps%3A%2F%2Falmatellus.it%2Fsharephoto%2F" target="_blank" rel="noopener noreferrer">Invita un amico su WhatsApp ↗</a>
+</div>
 <section class="guida" id="guida">
-<h2>Come condividere un album su WhatsApp</h2>
-<p>Segui questi passaggi nell’app Google Foto su Android. Il pulsante qui sopra apre la versione web, dove i comandi possono cambiare.</p>
+<h2>Prepara l’album per un amico</h2>
+<p>Apri l’app <b>Google Foto</b> su Android.</p>
 <ol>
 <li>Tocca <b>Cerca o chiedi</b>. Se il volto che cerchi è già in alto, toccalo e vai al punto 3.</li>
 <li>Per vedere tutti i volti, tocca <span class="dots" aria-label="tre puntini orizzontali">•••</span> alla fine della fila. In <b>Persone e animali domestici</b> tocca il volto che cerchi.
@@ -55,6 +65,13 @@ og_title: "SharePhoto · Hai una foto di me che non ho mai visto?"
 <li>Tocca <span class="comando">Crea link</span> solo se vuoi che chiunque riceva il link possa vedere l’album.</li>
 <li>In <b>Invia a…</b> scegli la chat privata della persona, controlla il nome e tocca la freccia verde <span class="freccia" aria-hidden="true">➤</span>.</li>
 </ol>
+<p>Preferisci il browser? I comandi possono cambiare.</p>
+<a class="web" href="https://photos.google.com/people" target="_blank" rel="noopener noreferrer">Apri i volti su Google Foto ↗</a>
+</section>
+<section id="bruno"><h2>Ci conosciamo?</h2>
+<p>Sono Bruno Laudadio, presidente di Alma Tellus. Se hai una foto di me che non ho mai visto, mi piacerebbe riceverla. Puoi condividerla con me su Google Foto.</p>
+<div class="email"><strong id="indirizzo">bruno.laudadio@gmail.com</strong>
+<button type="button" id="copia" aria-live="polite">Copia indirizzo</button></div>
 </section>
 </article>
 <script>
