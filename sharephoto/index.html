@@ -40,6 +40,7 @@ og_title: "SharePhoto · Hai una foto di me che non ho mai visto?"
 .sp .recipient div{min-width:0;overflow-wrap:anywhere}
 .sp #emailBruno{display:block;user-select:all;font-weight:bold}
 .sp #copyStatus{font-size:16px;margin-top:8px}
+.sp .act{text-align:center;max-width:100%;white-space:normal;overflow-wrap:anywhere}
 </style>
 <div class="sp">
 <div class="cover">
@@ -61,27 +62,26 @@ og_title: "SharePhoto · Hai una foto di me che non ho mai visto?"
 <div><small>In Google Foto potresti vedermi come <strong>Br1 Br1</strong></small>
 <span id="emailBruno">bruno.laudadio@gmail.com</span></div>
 </div>
-<div class="actions"><button type="button" class="act" id="copyBruno">Copia indirizzo di Bruno</button><a class="act ghost" id="guideBruno" href="#album">Mostrami come fare ↓</a></div>
+<div class="actions"><button type="button" class="act" id="copyBruno">Copia indirizzo di Bruno</button><a class="act" target="_blank" rel="noopener noreferrer" href="https://photos.google.com/people">Apri Persone e animali domestici ↗</a><a class="act ghost" id="guideBruno" href="#album">Mostrami come fare ↓</a></div>
 <div id="copyStatus" role="status"></div>
-<p><small>Incolla l’indirizzo quando scegli il destinatario in Google Foto. Verifica l’indirizzo prima di confermare. Evita di pubblicare il link dell’album nel gruppo.</small></p>
+<p><small>Se il link apre il browser, nell’app Google Foto tocca <strong>Raccolte → Persone e animali domestici</strong>. Tocca il mio volto. Incolla l’indirizzo quando scegli il destinatario in Google Foto. Verifica l’indirizzo prima di confermare. Evita di pubblicare il link dell’album nel gruppo.</small></p>
 <a href="#invito">Vuoi provare con i tuoi amici? Personalizza l’invito ↓</a>
 </section>
 <section class="panel" id="album">
 <h2>Un album per una persona</h2>
 <p>Usa l’app <strong>Google Foto</strong> anche su iPhone. Segui questi passaggi nell’app. Alma Tellus non accede alle tue foto né ai tuoi contatti.</p>
 <div class="choice" role="group" aria-label="Telefono"><button class="act" aria-pressed="true" id="android">Android</button><button class="act" aria-pressed="false" id="ios">iPhone</button></div>
-<div class="choice" role="group" aria-label="Come aggiungere foto"><button class="act" aria-pressed="true" id="auto">Album automatico</button><button class="act" aria-pressed="false" id="manual">Scelgo le foto</button></div>
+<div class="choice" role="group" aria-label="Come aggiungere foto"><button class="act" aria-pressed="true" id="manual">Scelgo le foto</button><button class="act" aria-pressed="false" id="auto">Album automatico</button></div>
 <div aria-live="polite">
-<p class="note" id="warning"><strong>Anche le prossime foto saranno visibili.</strong> Google può sbagliare volto o includere scatti privati. Se vuoi controllare ogni foto prima di condividerla, scegli «Scelgo le foto».</p>
+<p class="note" id="warning" hidden><strong>Anche le prossime foto saranno visibili.</strong> Google può sbagliare volto o includere scatti privati. Se vuoi controllare ogni foto prima di condividerla, scegli «Scelgo le foto».</p>
 <ol>
-<li id="first">In Google Foto, tocca <strong>+ (Aggiungi)</strong> in alto a destra, poi <strong>Album</strong>.</li>
-<li id="second">Tocca <strong>Seleziona persone e animali domestici</strong>, seleziona solo il volto dell’amico e premi <strong>Conferma</strong> su Android o <strong>Fine</strong> su iPhone.</li>
+<li id="faces">Apri l’app <strong>Google Foto</strong>. In basso tocca <strong>Raccolte</strong>, poi <strong>Persone e animali domestici</strong>. Nella griglia dei volti tocca la persona che cerchi, anche se sotto la foto non compare il nome.<p><a class="act" target="_blank" rel="noopener noreferrer" href="https://photos.google.com/people">Apri Persone e animali domestici ↗</a></p><small>Il link porta alla versione web. Se si apre il browser, puoi seguire il percorso qui sopra nell’app.</small></li>
+<li id="first">Tieni premuta una delle foto della persona, poi tocca le altre che vuoi condividere.</li>
+<li id="second">Tocca <strong>Aggiungi all’album</strong> e crea un nuovo album.</li>
 <li>Dai all’album un titolo, per esempio «I miei ricordi di te». Controlla le immagini e rimuovi quelle che preferisci tenere per te.</li>
 <li>Apri l’album e tocca <strong>Condividi</strong>. Seleziona l’account Google della persona e conferma l’invito. Lascia disattivata la condivisione tramite link. Chi riceve le foto può salvarle o inoltrarle.</li>
 </ol></div>
-<a class="act" target="_blank" rel="noopener noreferrer" href="https://photos.google.com/">Apri Google Foto ↗</a>
-<p><small>Se si apre il browser, passa all’app Google Foto sul telefono.</small></p>
-<details><summary>Non trovo l’opzione per i volti</summary><p>Controlla in Google Foto se in Raccolte trovi «Persone e animali domestici». Gli album in tempo reale e i gruppi di volti non sono disponibili ovunque. Puoi sempre scegliere le foto a mano.</p><button class="act ghost" id="fallback">Mostra i passaggi manuali</button></details>
+<details><summary>Non trovo l’opzione per i volti</summary><p>Se il volto manca, cerca gli scatti nella scheda <strong>Foto</strong> per data o luogo, poi prosegui dal passaggio 2. Gli album in tempo reale e i gruppi di volti non sono disponibili ovunque. Puoi sempre scegliere le foto a mano.</p><button class="act ghost" id="fallback">Torna alla scelta delle foto</button></details>
 <details><summary>Dove trovo gli album ricevuti?</summary><p>Apri Google Foto con l’account invitato. Vai su Raccolte → Album → Condivisi con me. Puoi anche aprire l’invito ricevuto da Google Foto.</p></details>
 </section>
 <section class="panel" id="invito">
@@ -104,12 +104,13 @@ el('copyBruno').onclick=async()=>{
  try{await navigator.clipboard.writeText(email.textContent);el('copyStatus').textContent='Indirizzo copiato. Incollalo in Google Foto quando tocchi Condividi.'}
  catch{const range=document.createRange();range.selectNodeContents(email);const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);el('copyStatus').textContent='Indirizzo selezionato. Scegli Copia dal menu del telefono.'}
 };
-let ios=/iPhone|iPad|iPod/.test(navigator.userAgent),auto=true;
+let ios=/iPhone|iPad|iPod/.test(navigator.userAgent),auto=false;
 const first=el('first').innerHTML;
 function render(){
  for(const [id,v] of Object.entries({ios,android:!ios,auto,manual:!auto}))el(id).setAttribute('aria-pressed',String(v));
  el('warning').hidden=!auto;
- el('first').innerHTML=auto?first:'In Google Foto, tieni premuta una foto e seleziona gli altri scatti che vuoi regalare.';
+ el('faces').hidden=auto;
+ el('first').innerHTML=auto?'In Google Foto tocca <strong>+ (Aggiungi)</strong> in alto a destra, poi <strong>Album</strong>.':first;
  el('second').innerHTML=auto?'Tocca <strong>Seleziona persone e animali domestici</strong>, seleziona solo il volto dell’amico e premi <strong>'+(ios?'Fine':'Conferma')+'</strong>.':'Tocca <strong>Aggiungi all’album</strong> e crea un nuovo album. Potrai aggiungere altre foto quando vuoi.';
 }
 for(const id of ['ios','android','auto','manual'])el(id).onclick=()=>{if(id==='ios'||id==='android')ios=id==='ios';else auto=id==='auto';render()};
