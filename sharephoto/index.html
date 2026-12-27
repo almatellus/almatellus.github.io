@@ -35,6 +35,12 @@ og_title: "SharePhoto · Hai una foto di me che non ho mai visto?"
 .sp a:not(.act){color:#125467;text-decoration:underline}
 .sp [hidden]{display:none}
 @media(max-width:680px){.sp .cover{grid-template-columns:1fr;position:relative}.sp svg{position:absolute;width:82px;right:18px;top:8px}.sp .cover h1{margin-top:30px}.sp .actions .act{flex:1 1 200px}.sp .panel{width:95%}.sp textarea{min-height:210px}}
+.sp .president{background:#fffaf0;border:1px solid #e8ddb0;border-radius:22px;padding:clamp(18px,4vw,36px)}
+.sp .recipient{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:20px 0}
+.sp .recipient img{border-radius:50%;width:64px;height:64px}
+.sp .recipient div{min-width:0;overflow-wrap:anywhere}
+.sp #emailBruno{display:block;user-select:all;font-weight:bold}
+.sp #copyStatus{font-size:16px;margin-top:8px}
 </style>
 <div class="sp">
 <div class="cover">
@@ -47,6 +53,21 @@ og_title: "SharePhoto · Hai una foto di me che non ho mai visto?"
 <g transform="rotate(-13 135 145)"><rect x="31" y="34" width="207" height="222" rx="4" fill="#faf2dd"/><path fill="#9ad0ce" d="M43 46h183v170H43z"/><circle cx="92" cy="93" r="31" fill="#ffda88"/><path fill="#37757b" d="M43 175l90-86 93 98v29H43z"/></g>
 <g transform="rotate(10 210 166)"><rect x="109" y="54" width="205" height="222" rx="4" fill="#fffdf7"/><path fill="#ffcd9b" d="M121 66h181v168H121z"/><circle cx="239" cy="121" r="35" fill="#fff0b0"/><path fill="#cc7257" d="M121 158Q206 111 302 179V234H121z"/><path fill="#226069" d="M121 187Q205 210 302 152V234H121z"/><g fill="#0b3440"><circle cx="191" cy="169" r="17"/><circle cx="231" cy="176" r="15"/><path d="M149 234q8-75 60-42 51-23 64 42z"/></g><path fill="#c85441" d="M212 264q-24-16-11-21 7-2 11 5 6-10 13-3 6 6-13 19"/></g></svg>
 </div>
+<section class="panel president" id="bruno">
+<h2>Cominciamo dal Presidente!</h2>
+<p>Sono <strong>Bruno Laudadio</strong>, presidente di Alma Tellus e primo partecipante a SharePhoto.</p>
+<p>Se ci conosciamo, forse hai una foto di me che non ho mai visto. Magari ricordi anche cosa ci ha fatto ridere proprio in quel momento. Mi piacerebbe scoprirlo.</p>
+<p><strong>Cerca il mio volto in Google Foto</strong>, scegli gli scatti che vuoi regalarmi e condividi l’album direttamente con il mio account. Poi chiedimi di fare lo stesso per te.</p>
+<div class="recipient">
+<img src="https://lh3.googleusercontent.com/a/ACg8ocIQJ0f4JLF_UxRDkev73pHmfBQ_VQmwrD2aE7KZ_KjPF4FUg2A=s96-c" alt="Tramonto sul mare, immagine del profilo Google di Bruno" width="64" height="64" referrerpolicy="no-referrer" onerror="this.hidden=true">
+<div><small>In Google Foto potresti vedermi come <strong>Br1 Br1</strong></small>
+<span id="emailBruno">bruno.laudadio@gmail.com</span></div>
+</div>
+<div class="actions"><button type="button" class="act" id="copyBruno">Copia indirizzo di Bruno</button><a class="act ghost" id="guideBruno" href="#album">Mostrami come fare ↓</a></div>
+<div id="copyStatus" role="status"></div>
+<p><small>Incolla l’indirizzo quando scegli il destinatario in Google Foto. Verifica l’indirizzo prima di confermare. Evita di pubblicare il link dell’album nel gruppo.</small></p>
+<a href="#invito">Vuoi provare con i tuoi amici? Personalizza l’invito ↓</a>
+</section>
 <section class="panel" id="album">
 <h2>Un album per una persona</h2>
 <p>Usa l’app <strong>Google Foto</strong> anche su iPhone. Segui questi passaggi nell’app. Alma Tellus non accede alle tue foto né ai tuoi contatti.</p>
@@ -79,6 +100,12 @@ Ecco come fare → https://almatellus.it/sharephoto/</textarea>
 <script>
 (()=>{
 const el=id=>document.getElementById(id);
+el('guideBruno').onclick=()=>{auto=false;render()};
+el('copyBruno').onclick=async()=>{
+ const email=el('emailBruno');
+ try{await navigator.clipboard.writeText(email.textContent);el('copyStatus').textContent='Indirizzo copiato. Incollalo in Google Foto quando tocchi Condividi.'}
+ catch{const range=document.createRange();range.selectNodeContents(email);const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);el('copyStatus').textContent='Indirizzo selezionato. Scegli Copia dal menu del telefono.'}
+};
 let ios=/iPhone|iPad|iPod/.test(navigator.userAgent),auto=true;
 const first=el('first').innerHTML;
 function render(){
