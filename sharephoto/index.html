@@ -1,0 +1,98 @@
+---
+layout: default
+title: SharePhoto
+permalink: /sharephoto/
+description: "Regala a un amico le foto che gli hai scattato. Crea un album su Google Foto e invitalo a fare lo stesso."
+og_title: "SharePhoto · Hai una foto di me che non ho mai visto?"
+---
+<style>
+.sp{width:min(1060px,94%);margin:28px auto 60px;color:#0b3440;font-size:17px;line-height:1.55}
+.sp *{box-sizing:border-box}
+.sp .cover{background:#0b3440;color:white;display:grid;grid-template-columns:1.6fr 1fr;align-items:center;padding:clamp(24px,5vw,62px);gap:22px;border-radius:26px}
+.sp .cover p{color:#eaf4f1;margin:16px 0 22px}
+.sp .cover b{color:#f2d491;letter-spacing:.06em;font-size:1.2rem}
+.sp h1,.sp h2{font-family:Georgia,serif;letter-spacing:-.035em;line-height:1.06;margin:12px 0 18px}
+.sp h1{font-size:clamp(2.2rem,4.6vw,4rem);color:white}
+.sp h2{font-size:clamp(1.9rem,4vw,2.7rem);color:#0b3440}
+.sp svg{width:100%;max-width:340px;justify-self:center}
+.sp .actions{display:flex;gap:10px;flex-wrap:wrap}
+.sp .act{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;background:#0b3440;color:white;min-height:48px;padding:12px 19px;border-radius:30px;font:inherit;font-weight:bold;cursor:pointer;border:0}
+.sp .gold{color:#0b3440;background:#f2d491}
+.sp .ghost{border:1px solid currentColor;background:transparent;color:inherit}
+.sp .act:hover{box-shadow:0 0 0 3px #c5a15a}
+.sp .panel{max-width:780px;margin:40px auto;scroll-margin-top:110px}
+.sp .choice{display:flex;flex-wrap:wrap;gap:8px;margin:15px 0}
+.sp .choice button{font-size:16px;padding:10px 16px}
+.sp .choice [aria-pressed=false]{background:white;color:#0b3440;border:1px solid #aac1be}
+.sp ol{padding:0;list-style:none;counter-reset:step}
+.sp li{position:relative;padding:16px 0 16px 52px;border-bottom:1px solid #cedbd8;counter-increment:step}
+.sp li:before{content:counter(step);position:absolute;left:0;top:15px;background:#d9ebe5;color:#0b3440;border-radius:50%;width:35px;text-align:center;line-height:35px;font-weight:bold}
+.sp .note{border-left:4px solid #c5a15a;padding:14px 18px;background:#fff7e2}
+.sp details{padding:14px 0}
+.sp summary{cursor:pointer;font-weight:bold}
+.sp #invito{background:#e2f0ed;padding:clamp(20px,4vw,36px);border-radius:24px}
+.sp textarea{display:block;width:100%;padding:14px;background:white;font:inherit;color:#0b3440;margin:12px 0 18px;border:1px solid #89aba4;border-radius:12px;resize:vertical;min-height:150px}
+.sp a:not(.act){color:#125467;text-decoration:underline}
+.sp [hidden]{display:none}
+@media(max-width:680px){.sp .cover{grid-template-columns:1fr;position:relative}.sp svg{position:absolute;width:82px;right:18px;top:8px}.sp .cover h1{margin-top:30px}.sp .actions .act{flex:1 1 200px}.sp .panel{width:95%}.sp textarea{min-height:210px}}
+</style>
+<div class="sp">
+<div class="cover">
+<div><b>SharePhoto</b>
+<h1>Hai una foto di me che non ho mai visto?</h1>
+<p>Magari è quella in cui ridevo mentre tu scattavi. Cercala in Google Foto e condividi con me un album. Io farò lo stesso per te.</p>
+<div class="actions"><a class="act gold" href="#album">Crea il tuo album ↓</a><a class="act ghost" href="#invito">Invita un amico</a></div>
+</div>
+<svg viewBox="0 0 340 300" aria-hidden="true">
+<g transform="rotate(-13 135 145)"><rect x="31" y="34" width="207" height="222" rx="4" fill="#faf2dd"/><path fill="#9ad0ce" d="M43 46h183v170H43z"/><circle cx="92" cy="93" r="31" fill="#ffda88"/><path fill="#37757b" d="M43 175l90-86 93 98v29H43z"/></g>
+<g transform="rotate(10 210 166)"><rect x="109" y="54" width="205" height="222" rx="4" fill="#fffdf7"/><path fill="#ffcd9b" d="M121 66h181v168H121z"/><circle cx="239" cy="121" r="35" fill="#fff0b0"/><path fill="#cc7257" d="M121 158Q206 111 302 179V234H121z"/><path fill="#226069" d="M121 187Q205 210 302 152V234H121z"/><g fill="#0b3440"><circle cx="191" cy="169" r="17"/><circle cx="231" cy="176" r="15"/><path d="M149 234q8-75 60-42 51-23 64 42z"/></g><path fill="#c85441" d="M212 264q-24-16-11-21 7-2 11 5 6-10 13-3 6 6-13 19"/></g></svg>
+</div>
+<section class="panel" id="album">
+<h2>Un album per una persona</h2>
+<p>Usa l’app <strong>Google Foto</strong> anche su iPhone. Segui questi passaggi nell’app. Alma Tellus non accede alle tue foto né ai tuoi contatti.</p>
+<div class="choice" role="group" aria-label="Telefono"><button class="act" aria-pressed="true" id="android">Android</button><button class="act" aria-pressed="false" id="ios">iPhone</button></div>
+<div class="choice" role="group" aria-label="Come aggiungere foto"><button class="act" aria-pressed="true" id="auto">Album automatico</button><button class="act" aria-pressed="false" id="manual">Scelgo le foto</button></div>
+<div aria-live="polite">
+<p class="note" id="warning"><strong>Anche le prossime foto saranno visibili.</strong> Google può sbagliare volto o includere scatti privati. Se vuoi controllare ogni foto prima di condividerla, scegli «Scelgo le foto».</p>
+<ol>
+<li id="first">In Google Foto, tocca <strong>+ (Aggiungi)</strong> in alto a destra, poi <strong>Album</strong>.</li>
+<li id="second">Tocca <strong>Seleziona persone e animali domestici</strong>, seleziona solo il volto dell’amico e premi <strong>Conferma</strong> su Android o <strong>Fine</strong> su iPhone.</li>
+<li>Dai all’album un titolo, per esempio «I miei ricordi di te». Controlla le immagini e rimuovi quelle che preferisci tenere per te.</li>
+<li>Apri l’album e tocca <strong>Condividi</strong>. Seleziona l’account Google della persona e conferma l’invito. Lascia disattivata la condivisione tramite link. Chi riceve le foto può salvarle o inoltrarle.</li>
+</ol></div>
+<a class="act" target="_blank" rel="noopener noreferrer" href="https://photos.google.com/">Apri Google Foto ↗</a>
+<p><small>Se si apre il browser, passa all’app Google Foto sul telefono.</small></p>
+<details><summary>Non trovo l’opzione per i volti</summary><p>Controlla in Google Foto se in Raccolte trovi «Persone e animali domestici». Gli album in tempo reale e i gruppi di volti non sono disponibili ovunque. Puoi sempre scegliere le foto a mano.</p><button class="act ghost" id="fallback">Mostra i passaggi manuali</button></details>
+<details><summary>Dove trovo gli album ricevuti?</summary><p>Apri Google Foto con l’account invitato. Vai su Raccolte → Album → Condivisi con me. Puoi anche aprire l’invito ricevuto da Google Foto.</p></details>
+</section>
+<section class="panel" id="invito">
+<h2>Ora tocca a te</h2>
+<label for="msg">Personalizza l’invito. Su WhatsApp condividi solo questo messaggio e la guida. Le foto restano fuori dalla chat.</label>
+<textarea id="msg" rows="5">Hai una foto di me che non ho mai visto? Mi piacerebbe rivedere un momento insieme attraverso i tuoi occhi. Ti va di scambiarci un album su Google Foto? ❤️
+
+Ecco come fare → https://almatellus.it/sharephoto/</textarea>
+<div class="actions"><a id="send" class="act" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text=SharePhoto%20https%3A%2F%2Falmatellus.it%2Fsharephoto%2F">Invita su WhatsApp ↗</a><button class="act ghost" id="copy">Copia invito</button></div>
+<div role="status" id="result"></div>
+</section>
+<div class="panel"><small>Guide ufficiali di Google Foto · <a href="https://support.google.com/photos/answer/6128849?hl=it&amp;co=GENIE.Platform%3DAndroid">Android</a> · <a href="https://support.google.com/photos/answer/6128849?hl=it&amp;co=GENIE.Platform%3DiOS">iPhone</a> · <a href="https://support.google.com/photos/answer/9789702?hl=it_ALL">Privacy degli album</a></small></div>
+</div>
+<script>
+(()=>{
+const el=id=>document.getElementById(id);
+let ios=/iPhone|iPad|iPod/.test(navigator.userAgent),auto=true;
+const first=el('first').innerHTML;
+function render(){
+ for(const [id,v] of Object.entries({ios,android:!ios,auto,manual:!auto}))el(id).setAttribute('aria-pressed',String(v));
+ el('warning').hidden=!auto;
+ el('first').innerHTML=auto?first:'In Google Foto, tieni premuta una foto e seleziona gli altri scatti che vuoi regalare.';
+ el('second').innerHTML=auto?'Tocca <strong>Seleziona persone e animali domestici</strong>, seleziona solo il volto dell’amico e premi <strong>'+(ios?'Fine':'Conferma')+'</strong>.':'Tocca <strong>Aggiungi all’album</strong> e crea un nuovo album. Potrai aggiungere altre foto quando vuoi.';
+}
+for(const id of ['ios','android','auto','manual'])el(id).onclick=()=>{if(id==='ios'||id==='android')ios=id==='ios';else auto=id==='auto';render()};
+el('fallback').onclick=()=>{auto=false;render();el('manual').focus();el('album').scrollIntoView()};
+render();
+const msg=el('msg');
+function sync(){el('send').href='https://wa.me/?text='+encodeURIComponent(msg.value);el('result').textContent=''}
+msg.oninput=sync;sync();
+el('copy').onclick=async()=>{try{await navigator.clipboard.writeText(msg.value);el('result').textContent='Invito copiato.'}catch{msg.focus();msg.select();el('result').textContent='Testo selezionato. Scegli Copia dal menu del telefono.'}};
+})();
+</script>
