@@ -11,6 +11,32 @@ og_image_height: 873
 og_image_alt: "Visitatori allo stand di Alma Tellus con OzoSteam Station alla Maker Faire Rome 2026"
 ---
 <div class="page-shell campaign-page">
+<style>
+#auguri27{margin:0 auto 2rem;padding:clamp(1.4rem,4vw,3rem) 1.3rem;text-align:center;background:radial-gradient(ellipse at top,#16534d,#092e32);border:1px solid #d5b875;border-radius:22px;color:#fffaf0}
+#auguri27 h2{color:#ffe09a;font-size:clamp(2rem,5vw,3.4rem);margin:0;letter-spacing:-.03em}
+#auguri27 p{max-width:65ch;color:inherit;margin:1em auto 0;line-height:1.55;text-wrap:pretty}
+#auguri27 strong,#auguri27 em,#auguri27 span{color:#ffe09a}
+@media(prefers-reduced-motion:no-preference){
+#auguri27 span{display:inline-block;animation:stelle27 2.4s ease-in-out infinite alternate}
+#auguri27 span:last-child{animation-delay:-2s}
+@keyframes stelle27{from{opacity:.55}to{text-shadow:0 0 14px #ffcf65;transform:scale(1.08)}}}
+</style>
+<section hidden id="auguri27" aria-labelledby="titolo27">
+<h2 id="titolo27"><span aria-hidden="true">✦</span> Buon 2027! <span aria-hidden="true">✦</span></h2>
+<p>Il 2026 è stato l’anno in cui Alma Tellus ha mosso i suoi primi passi. Abbiamo condiviso idee, realizzato progetti, incontrato persone e scoperto quanto sia bello costruire qualcosa insieme.</p>
+<p>Per il nuovo anno vi auguriamo di conservare la curiosità di un bambino, il coraggio di immaginare e la generosità di condividere.</p>
+<p><strong>Perché il futuro è qualcosa che possiamo costruire insieme.</strong></p>
+<p>Buon anno a tutti noi!<br><em>Alma Tellus</em></p>
+</section>
+<script>
+(function aggiornaAuguri(){
+  const residuo = Date.parse('2027-01-07T00:00:00+01:00') - Date.now();
+  const auguri = document.getElementById('auguri27');
+  if (residuo <= 0) { auguri.remove(); return; }
+  auguri.hidden = false;
+  setTimeout(aggiornaAuguri, Math.min(residuo, 86400000));
+})();
+</script>
 <header class="campaign-hero campaign-debut-hero">
  <div><p class="eyebrow">Alma Tellus · La nostra prima Maker Faire Rome</p><h1>Stanchi,<br>felici, insieme.</h1>
  <p class="lead"><strong>Maker Faire Rome si è conclusa: un’esperienza bellissima, con emozioni uniche.</strong> OzoSteam ha incontrato tantissime persone, tra domande, suggerimenti e incoraggiamenti.</p>
